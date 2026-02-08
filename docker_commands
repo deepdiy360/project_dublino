@@ -1,0 +1,172 @@
+Absolutely! Here’s a **practical cheat sheet of Docker commands** that you really need to know to work with containers like your Hindi dubbing project. I’ll focus on **building, running, inspecting, and cleaning up**—nothing too fancy.
+
+---
+
+## 1️⃣ **Building an image**
+
+Build a Docker image from a `Dockerfile`:
+
+```bash
+docker build -t <image_name>:<tag> .
+```
+
+* `-t` → tag your image (like a name and version).
+* `.` → current directory contains the Dockerfile.
+
+**Example:**
+
+```bash
+docker build -t hindi-dubber:latest .
+```
+
+---
+
+## 2️⃣ **Listing images**
+
+See all images you have locally:
+
+```bash
+docker images
+```
+
+---
+
+## 3️⃣ **Running a container**
+
+Run a container from an image:
+
+```bash
+docker run -it --name <container_name> <image_name>:<tag> <command>
+```
+
+* `-it` → interactive + terminal, lets you use the shell.
+* `--name` → optional, gives your container a name.
+* `<command>` → optional, defaults to `CMD` in Dockerfile.
+
+**Example:** Run and get a bash prompt:
+
+```bash
+docker run -it --name my_hindi_container hindi-dubber:latest /bin/bash
+```
+
+---
+
+## 4️⃣ **List running containers**
+
+```bash
+docker ps
+```
+
+Add `-a` to see **all containers** (running + stopped):
+
+```bash
+docker ps -a
+```
+
+---
+
+## 5️⃣ **Start / Stop / Restart a container**
+
+* Start a **stopped container**:
+
+```bash
+docker start -ai <container_name>
+```
+
+* Stop a **running container**:
+
+```bash
+docker stop <container_name>
+```
+
+* Restart:
+
+```bash
+docker restart <container_name>
+```
+
+---
+
+## 6️⃣ **Access a running container**
+
+Attach to a running container’s shell:
+
+```bash
+docker exec -it <container_name> /bin/bash
+```
+
+---
+
+## 7️⃣ **Remove containers and images**
+
+* Remove a container:
+
+```bash
+docker rm <container_name>
+```
+
+* Remove an image:
+
+```bash
+docker rmi <image_name>:<tag>
+```
+
+* Remove **all stopped containers and unused images**:
+
+```bash
+docker system prune -a
+```
+
+> ⚠️ Be careful: `prune -a` deletes all unused images and stopped containers.
+
+---
+
+## 8️⃣ **Copy files between host and container**
+
+* Copy from host → container:
+
+```bash
+docker cp local_file.txt <container_name>:/app/local_file.txt
+```
+
+* Copy from container → host:
+
+```bash
+docker cp <container_name>:/app/hindi.wav ./hindi.wav
+```
+
+---
+
+## 9️⃣ **View container logs**
+
+```bash
+docker logs <container_name>
+```
+
+* Add `-f` to **follow logs in real time**:
+
+```bash
+docker logs -f <container_name>
+```
+
+---
+
+## 🔟 **Useful tips**
+
+* `docker run --rm` → automatically remove container when it exits.
+* `docker run -v $(pwd):/app ...` → **mount local folder** to container (for easy file sharing).
+* Always tag your images with `:latest` or a version number to keep track.
+
+---
+
+💡 **In your case:**
+
+* You’ll **build your Hindi dubbing image once**, then **run it interactively** to debug or just let it run the script.
+* Use **volume mounts** to easily get your output `hindi.wav` on your host machine without copying it manually.
+
+---
+
+If you want, I can make a **step-by-step guide for your Hindi dubbing Docker workflow** with **all commands you’ll actually use**, so you can just copy-paste and it works.
+
+Do you want me to do that?
+

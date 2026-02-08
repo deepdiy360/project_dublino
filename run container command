@@ -1,0 +1,2 @@
+podman run -it --name my_hindi_container localhost/hindi-dubbing:latest /bin/bash
+
